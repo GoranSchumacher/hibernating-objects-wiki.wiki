@@ -1,3 +1,13 @@
+This article describes a small article system with customer and purchase orders.
+Each article is an actor stored in an actor system.
+Since the actor system is sharded, different instances can be stored on different servers.
+
+For each entity in your system, in our case the article entity, you create an articleRouter instance and an articleActor class.
+
+You send messages containing the id of the article to the router.
+The router decides which shard the id belongs to and thereafter forwards the message to the node that hosts that shard.
+
+When article actors has not been used for a predefined time, they will hibernate and thus freeing up the system for memory.
 
 ```scala
     val articleId = "1"
