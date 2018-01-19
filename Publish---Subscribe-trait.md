@@ -1,0 +1,27 @@
+Scala supports multiple inheritance in the form of trait.
+
+Publish/Subscribe is encapsulated in a trait and uses a child actor to do the actual notifications.
+
+To subscribe to messages from another actor,
+you send the subscribe message passing parameters to which actor to send it and which messages you want to subscribe.
+
+```scala
+trait PubSubTrait extends LeanPersistAndHibernateTrait with ActorLogging{
+
+  lazy val pubSubChild = context.child("PubSubChildActor").getOrElse(context.actorOf(Props[PubSubPersistentActor], "PubSubChildActor"))
+
+
+  override def receiveCommand = super.receiveCommand orElse pubSubReceiveCommand
+
+  def pubSubReceiveCommand: Receive = {
+    case s: Subscribe => pubSubChild forward s
+    case s: Unsubscribe => pubSubChild forward s
+  }
+
+  def subscribe(fromRouter: ActorRef, fromName: String, toRouter: ActorRef, toName: String, subscription: Subscription): Unit = {
+    toRouter ! Subscribe(EntityRef(fromRouter, fromName), EntityRef(toRouter, toName), subscription) //TODO Add Sender() to message
+    log.debug(s"TRYING TO SEND Subscribe to ${toRouter}")
+  }
+}
+
+```
