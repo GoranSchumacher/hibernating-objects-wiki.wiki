@@ -50,7 +50,7 @@ When the actor hibernates, a snapshot of the actors complete state is saved.
 
 Then when the actor awakes from hibernation, the method `receiveRecover`described below, will read in the last snapshot and all messages that came after the last snapshot.
 
-Note that in this implementation, the recovery of single messages are performed by the method `articleReceiveCommand`, which is shared between the message handling and recovery.
+Note that in this implementation, the recovery of single messages are performed by the method `articleReceiveCommand`, which is shared between the message handling and recovery. Then to see if we are in recovery mode you can use the method `recoveryRunning`, this way you can avoid calling side-effect when in recovery.
 
 ```scala
   def receiveRecover: Receive = receiveRecoverLocal orElse articleReceiveCommand
