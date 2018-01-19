@@ -22,6 +22,10 @@ trait PubSubTrait extends LeanPersistAndHibernateTrait with ActorLogging{
     toRouter ! Subscribe(EntityRef(fromRouter, fromName), EntityRef(toRouter, toName), subscription) //TODO Add Sender() to message
     log.debug(s"TRYING TO SEND Subscribe to ${toRouter}")
   }
+
+  def notifySubscribers(subscription: Subscription, message: Any) = {
+    pubSubChild ! NotifySubscribers(subscription, message)
+  }
 }
 
 ```
