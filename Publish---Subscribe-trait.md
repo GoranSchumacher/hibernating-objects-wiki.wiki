@@ -10,6 +10,9 @@ When you want to notify subscribers, you simply call `notifySubscribers` with th
 ```scala
 trait PubSubTrait extends LeanPersistAndHibernateTrait with ActorLogging{
 
+  def fromRouter: ActorRef
+  def fromName: String
+
   lazy val pubSubChild = context.child("PubSubChildActor").getOrElse(context.actorOf(Props[PubSubPersistentActor], "PubSubChildActor"))
 
 
@@ -20,7 +23,9 @@ trait PubSubTrait extends LeanPersistAndHibernateTrait with ActorLogging{
     case s: Unsubscribe => pubSubChild forward s
   }
 
-  def subscribe(fromRouter: ActorRef, fromName: String, toRouter: ActorRef, toName: String, subscription: Subscription): Unit = {
+  //TODO Encapsulate fromRouter & fromName as this references the sender
+  //def subscribe(fromRouter: ActorRef, fromName: String, toRouter: ActorRef, toName: String, subscription: Subscription): Unit = {
+  def subscribe(toRouter: ActorRef, toName: String, subscription: Subscription): Unit = {
     toRouter ! Subscribe(EntityRef(fromRouter, fromName), EntityRef(toRouter, toName), subscription) //TODO Add Sender() to message
     log.debug(s"TRYING TO SEND Subscribe to ${toRouter}")
   }
@@ -28,8 +33,6 @@ trait PubSubTrait extends LeanPersistAndHibernateTrait with ActorLogging{
   def notifySubscribers(subscription: Subscription, message: Any) = {
     pubSubChild ! NotifySubscribers(subscription, message)
   }
-}
-
 ```
 
 Other features can be implemented the same way as PubSub, among those I could mention;
