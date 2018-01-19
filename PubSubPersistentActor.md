@@ -76,7 +76,7 @@ class PubSubPersistentActor extends PersistentActor with LeanPersistAndHibernate
 
   }
 
-  def filteredState(wantedSubscription: Subscription): StateType = {
+  private def filteredState(wantedSubscription: Subscription): StateType = {
     state.subscribers.filter(_._2.contains(wantedSubscription.getClass.getName ) || (wantedSubscription==Allsubscriptions))
   }
 
