@@ -36,3 +36,6 @@ Will we need a database per sé?
 [3D Xpoint and related technology will change how computers work and how computer systems are built](https://en.wikipedia.org/wiki/3D_XPoint)
 
 
+
+
+[Next:Akka Sharding & Persistence](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Akka-Sharding-&-Persistence)
