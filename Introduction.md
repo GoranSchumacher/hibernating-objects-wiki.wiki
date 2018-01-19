@@ -2,6 +2,9 @@
 
 This is a series of small articles describing how to create objects that live forever in an distributed actor system using Akka Sharding and Akka Peristence.
 
+Series Parts;
+
+
 ## In the beginning there was the Object
 When starting learning development, we are thought object oriented development.
 How you model objects in the world as objects in a computer system.
