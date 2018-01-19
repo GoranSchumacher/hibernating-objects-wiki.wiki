@@ -91,3 +91,5 @@ Most functionality is encoded in the state object. This way the state object can
     }
   }
 ```
+
+[Next: Actor](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/ArticleActor)
