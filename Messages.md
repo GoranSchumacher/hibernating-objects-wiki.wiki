@@ -23,6 +23,8 @@ Here are the messages the system can receive.
 This is the the state object which will contain all data.
 It as a case class containing an integer for current stock and one list for future customer and purchase orders.
 
+Most functionality is encoded in the state object. This way the state object can be developed and tested separately. Testing actors are a little more complicated, since they have to be handled as a black box.
+
 
 ```scala
   case class OrderState(inStock: Int, customerOrders: List[CustomerOrder], purchaseOrders: List[PurchaseOrder]) {
