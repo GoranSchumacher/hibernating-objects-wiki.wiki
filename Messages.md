@@ -1,4 +1,4 @@
-Here are the messages the system can receive.
+### Here are the messages the system can receive.
 
 ```scala
   case class EntityWrapper(name: String, message: Any)
@@ -18,7 +18,7 @@ Here are the messages the system can receive.
   case object GetStockPlan
 ```
 
-Other messages
+### Other messages
 ```scala
   case class CustomerOrder(id: String, deliveryDate: JustDate, amount: Int) extends SortedAndStockChange {
     def sortField = deliveryDate.toString
@@ -32,7 +32,7 @@ Other messages
 ```
 
 
-This is the the state object which will contain all data.
+### This is the the state object which will contain all data.
 It as a case class containing an integer for current stock and one list for future customer and purchase orders.
 
 Most functionality is encoded in the state object. This way the state object can be developed and tested separately. Testing actors are a little more complicated, since they have to be handled as a black box.
