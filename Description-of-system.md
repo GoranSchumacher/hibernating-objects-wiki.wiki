@@ -29,11 +29,11 @@ Result1: Article: 1, List((Balance,18-01-19,0,0),
 
 Gives result;
 ```scala
-Result2: Article: 1, List((Balance,18-01-19,85,85), 
-(CustomerOrder,2018-01-25,-5,80), 
+Result2: Article: 1, List((Balance,18-01-19,85,85),
 (PurchaseOrder,2018-02-01,15,95), 
 (PurchaseOrder,2018-02-20,25,120), 
 (CustomerOrder,2018-02-25,-8,112))
+
 ```
 
 [Next: Messages](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Messages)
