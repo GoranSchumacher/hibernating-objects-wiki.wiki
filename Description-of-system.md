@@ -35,3 +35,5 @@ Result2: Article: 1, List((Balance,18-01-19,85,85),
 (PurchaseOrder,2018-02-20,25,120), 
 (CustomerOrder,2018-02-25,-8,112))
 ```
+
+[Next: Messages](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Messages)
