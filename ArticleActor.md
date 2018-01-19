@@ -1,5 +1,5 @@
 ```scala
-class ArticlePersistentActor(myRouter: ActorRef) extends PersistentActor with LeanPersistAndHibernateTrait with PubSubTrait with ActorLogging {
+class ArticlePersistentActor(myRouter: ActorRef) extends LeanPersistAndHibernateTrait with PubSubTrait with ActorLogging {
   
   // Abstract members from LeanPersistAndHibernateTrait
   override val hibernatingTimeout = 1 minute // 1 minute == Default value
@@ -35,3 +35,9 @@ class ArticlePersistentActor(myRouter: ActorRef) extends PersistentActor with Le
   }
 
 ```
+
+When the actor is idle for `hibernatingTimeout`, the LeanPersistAndHibernateTrait will make a snapshot of the actors state and terminate the actor.
+
+When other actors sends messages to it through the Router actor, this actor will be awakened again.
+
+[Next: Publish Subscribe trait](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Publish---Subscribe-trait)
