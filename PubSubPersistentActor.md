@@ -73,7 +73,6 @@ class PubSubPersistentActor extends PersistentActor with LeanPersistAndHibernate
         log.debug(s"NotifySubscribers: $a-_1")
         a._1.routerRef ! SubscriptionEventOccurred(a._1.entityName, subscription, message)
       }
-
   }
 
   private def filteredState(wantedSubscription: Subscription): StateType = {
