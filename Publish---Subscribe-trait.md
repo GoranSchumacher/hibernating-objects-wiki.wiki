@@ -35,3 +35,6 @@ trait PubSubTrait extends LeanPersistAndHibernateTrait with ActorLogging{
 Other features can be implemented the same way as PubSub, among those I could mention;
 * At-Least-once delivery
 * 
+
+
+[Next: PubSubPersistentActor](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/PubSubPersistentActor)
