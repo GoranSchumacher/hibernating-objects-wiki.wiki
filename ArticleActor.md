@@ -9,6 +9,7 @@ class ArticlePersistentActor(myRouter: ActorRef) extends LeanPersistAndHibernate
   override val hibernatingTimeout = 1 minute // 1 minute == Default value
   var state = OrderState(0, List.empty, List.empty)
   override def persistenceId = context.self.path.name // == Default value
+  override def purgeLogs: Boolean = true // When making snapshot it will purge logs from older entries preserving only the most recent snapshot and logs
 
   // Remember to call this, iff you want to hibernate
   context.setReceiveTimeout(hibernatingTimeout)
