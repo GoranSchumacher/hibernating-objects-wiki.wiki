@@ -44,4 +44,21 @@ When the actor is idle for `hibernatingTimeout`, the LeanPersistAndHibernateTrai
 
 When other actors sends messages to it through the Router actor, this actor will be awakened again.
 
+### Persistence & Recovery
+The method `persist` above saves the message in the log.
+When the actor hibernates, a snapshot of the actors complete state is saved.
+
+Then when the actor awakes from hibernation, the method `receiveRecover`described below, will read in the last snapshot and all messages that came after the last snapshot.
+
+```scala
+  def receiveRecover: Receive = receiveRecoverLocal orElse articleReceiveCommand
+
+  val receiveRecoverLocal: Receive = {
+    case SnapshotOffer(_, snapshot: OrderState) => {
+      println(s"Snapshot received, persistenceId: ${persistenceId}, data: ${snapshot}")
+      state = snapshot
+    }
+  }
+````
+
 [Next: Publish Subscribe trait](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Publish---Subscribe-trait)
