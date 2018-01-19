@@ -18,6 +18,18 @@ Here are the messages the system can receive.
   case object GetStockPlan
 ```
 
+Other messages
+```scala
+  case class CustomerOrder(id: String, deliveryDate: JustDate, amount: Int) extends SortedAndStockChange {
+    def sortField = deliveryDate.toString
+    def amountChange = -amount
+  }
+
+  case class PurchaseOrder(id: String, deliveryDate: JustDate, amount: Int) extends SortedAndStockChange {
+    def sortField = deliveryDate.toString
+    def amountChange = amount
+  }
+```
 
 
 This is the the state object which will contain all data.
