@@ -5,6 +5,8 @@ Publish/Subscribe is encapsulated in a trait and uses a child actor to do the ac
 To subscribe to messages from another actor,
 you send the `subscribe` message passing parameters to which actor to send it and which messages you want to subscribe.
 
+When you want to notify subscribers, you simply call `notifySubscribers` with the subscription and message.
+
 ```scala
 trait PubSubTrait extends LeanPersistAndHibernateTrait with ActorLogging{
 
@@ -29,3 +31,7 @@ trait PubSubTrait extends LeanPersistAndHibernateTrait with ActorLogging{
 }
 
 ```
+
+Other features can be implemented the same way as PubSub, among those I could mention;
+* At-Least-once delivery
+* 
