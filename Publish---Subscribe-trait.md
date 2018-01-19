@@ -23,8 +23,6 @@ trait PubSubTrait extends LeanPersistAndHibernateTrait with ActorLogging{
     case s: Unsubscribe => pubSubChild forward s
   }
 
-  //TODO Encapsulate fromRouter & fromName as this references the sender
-  //def subscribe(fromRouter: ActorRef, fromName: String, toRouter: ActorRef, toName: String, subscription: Subscription): Unit = {
   def subscribe(toRouter: ActorRef, toName: String, subscription: Subscription): Unit = {
     toRouter ! Subscribe(EntityRef(fromRouter, fromName), EntityRef(toRouter, toName), subscription) //TODO Add Sender() to message
     log.debug(s"TRYING TO SEND Subscribe to ${toRouter}")
