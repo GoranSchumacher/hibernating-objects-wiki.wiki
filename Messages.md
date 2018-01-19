@@ -16,11 +16,12 @@ Here are the messages the system can receive.
   case class RemovePurchaseOrder(order: PurchaseOrder)
 
   case object GetStockPlan
-´´´
+```
 
 
 
 This is the the state object which will contain all data.
+It as a case class containing an integer for current stock and one list for future customer and purchase orders.
 
 
 ```scala
@@ -53,27 +54,26 @@ This is the the state object which will contain all data.
 
     def handleWrapper(wrapper: EntityWrapper):OrderState = {
       wrapper.message match {
-        case cOrder@ AddCustomerOrder(o) =>
+        case AddCustomerOrder(o) =>
           addOrderToCustomerOrders(o)
 
-        case cOrder@ AddCustomerOrderFinal(o) =>
+        case AddCustomerOrderFinal(o) =>
           removeIdFromCustomerOrders(o.id)
           addToStock(-o.amount)
 
-        case cOrder@ RemoveCustomerOrder(o) =>
+        case RemoveCustomerOrder(o) =>
           removeIdFromCustomerOrders(o.id)
 
-
-        case cOrder@ AddPurchaseOrder(o) =>
+        case AddPurchaseOrder(o) =>
           addOrderToPurchaseOrders(o)
 
-        case cOrder@ AddPurchaseOrderFinal(o) =>
+        case AddPurchaseOrderFinal(o) =>
           removeIdFromPurchaseOrders(o.id).addToStock(o.amount)
 
-        case cOrder@ RemovePurchaseOrder(o) =>
+        case RemovePurchaseOrder(o) =>
           removeIdFromPurchaseOrders(o.id)
       }
 
     }
   }
-´´´
+```
