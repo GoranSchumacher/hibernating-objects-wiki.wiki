@@ -35,6 +35,7 @@ When you want to notify subscribers, you simply call `notifySubscribers` with th
 ```scala
 notifySubscribers(IncrementSubscription, increment)
 ```
+And since `notifySubscribers`is sent through the Router, it does not matter if the receiving actor is hibernating.
 
 Other features can be implemented the same way as PubSub, among those I could mention;
 * At-Least-once delivery
