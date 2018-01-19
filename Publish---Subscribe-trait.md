@@ -1,9 +1,9 @@
 Scala supports multiple inheritance in the form of trait.
 
-Publish/Subscribe is encapsulated in a trait and uses a child actor to do the actual notifications.
+Publish/Subscribe functionality is totally encapsulated in a trait and uses a child actor to do the actual notifications.
 
 To subscribe to messages from another actor,
-you send the `subscribe` message passing parameters to which actor to send it and which messages you want to subscribe.
+you send the `subscribe` message passing parameters to which actor to send it and which messages you want to subscribe. That is all that has to be done from the actor instance.
 
 When you want to notify subscribers, you simply call `notifySubscribers` with the subscription and message.
 
