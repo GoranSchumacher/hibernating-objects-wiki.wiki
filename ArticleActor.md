@@ -1,5 +1,9 @@
 ```scala
 class ArticlePersistentActor(myRouter: ActorRef) extends LeanPersistAndHibernateTrait with PubSubTrait with ActorLogging {
+
+  // Abstract members from PubSubTrait
+  def fromRouter = myRouter
+  def fromName =  context.self.path.name
   
   // Abstract members from LeanPersistAndHibernateTrait
   override val hibernatingTimeout = 1 minute // 1 minute == Default value
