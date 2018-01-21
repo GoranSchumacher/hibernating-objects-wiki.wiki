@@ -43,7 +43,15 @@ Result2: Article: 1, List((Balance,18-01-19,85,85),
 (PurchaseOrder,2018-02-01,15,95), 
 (PurchaseOrder,2018-02-20,25,120), 
 (CustomerOrder,2018-02-25,-8,112))
+```
 
+In the test code I generated articleId's between 1 and 1.000.000 and achieved 400 sequences as below per second.
+Since there are two operations in the sequence, this gives 800 'transactions' per second on an ordinary developer machine. Probably the singe mongod process was the limiting factor.
+
+```scala
+    val articleId = "1"
+    articlesRouter ! EntityWrapper(articleId, AddCustomerOrder(CustomerOrder("2002", new JustDate(2018, 2, 25), 8)))
+    (articlesRouter ? EntityWrapper(articleId, GetStockPlan)).map{a=>println("Result:1" + a)}
 ```
 
 [Next: Messages](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Messages)
