@@ -49,8 +49,7 @@ In some the test code I generated articleId's between 1 and 1.000.000 and achiev
 Since there are two operations in the sequence, this gives 800 'transactions' per second on an ordinary developer machine. Probably the singe mongod process was the limiting factor.
 
 ```scala  
-    val randomArticles = 1 to 1000000
-    def randomArticle = randomArticles(random.nextInt(randomArticles.size)).toString
+    def randomArticle = random.nextInt(1000000).toString
     val articleId = randomArticle
     articlesRouter ! EntityWrapper(articleId, AddCustomerOrder(CustomerOrder("2002", new JustDate(2018, 2, 25), 8)))
     (articlesRouter ? EntityWrapper(articleId, GetStockPlan)).map{a=>println("Result:1" + a)}
