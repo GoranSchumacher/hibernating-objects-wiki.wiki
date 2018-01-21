@@ -10,13 +10,13 @@ The router decides which shard the id belongs to and thereafter forwards the mes
 When article actors has not been used for a predefined time, they will hibernate and thus freeing up the system for memory.
 
 ```scala
-    val articleId = "1"
-    articlesRouter ! EntityWrapper(articleId, AddPurchaseOrder(PurchaseOrder("1001", new JustDate(2018, 1, 20), 100)))
-    articlesRouter ! EntityWrapper(articleId, AddCustomerOrder(CustomerOrder("2001", new JustDate(2018, 1, 25), 5)))
-    articlesRouter ! EntityWrapper(articleId, AddPurchaseOrder(PurchaseOrder("1002", new JustDate(2018, 2, 1), 15)))
-    articlesRouter ! EntityWrapper(articleId, AddPurchaseOrder(PurchaseOrder("1003", new JustDate(2018, 2, 20), 25)))
-    articlesRouter ! EntityWrapper(articleId, AddCustomerOrder(CustomerOrder("2002", new JustDate(2018, 2, 25), 8)))
-    (articlesRouter ? EntityWrapper(articleId, GetStockPlan)).map{a=>println("Result:1" + a)}
+val articleId = "1"
+articlesRouter ! EntityWrapper(articleId, AddPurchaseOrder(PurchaseOrder("1001", new JustDate(2018, 1, 20), 100)))
+articlesRouter ! EntityWrapper(articleId, AddCustomerOrder(CustomerOrder("2001", new JustDate(2018, 1, 25), 5)))
+articlesRouter ! EntityWrapper(articleId, AddPurchaseOrder(PurchaseOrder("1002", new JustDate(2018, 2, 1), 15)))
+articlesRouter ! EntityWrapper(articleId, AddPurchaseOrder(PurchaseOrder("1003", new JustDate(2018, 2, 20), 25)))
+articlesRouter ! EntityWrapper(articleId, AddCustomerOrder(CustomerOrder("2002", new JustDate(2018, 2, 25), 8)))
+(articlesRouter ? EntityWrapper(articleId, GetStockPlan)).map{a=>println("Result:1" + a)}
 ```
 
 Gives result;
@@ -30,11 +30,10 @@ Result1: Article: 1, List((Balance,18-01-19,0,0),
 ```
 
 ```scala
-    val articleId = "1"
-
-    articlesRouter ! EntityWrapper(articleId, AddPurchaseOrderFinal(PurchaseOrder("1001", new JustDate(2018, 1, 20), 90)))
-    articlesRouter ! EntityWrapper(articleId, AddCustomerOrderFinal(CustomerOrder("2001", new JustDate(2018, 1, 25), 5)))
-    (articlesRouter ? EntityWrapper(articleId, GetStockPlan)).map{a=>println("Result:2" + a)}
+val articleId = "1"
+articlesRouter ! EntityWrapper(articleId, AddPurchaseOrderFinal(PurchaseOrder("1001", new JustDate(2018, 1, 20), 90)))
+articlesRouter ! EntityWrapper(articleId, AddCustomerOrderFinal(CustomerOrder("2001", new JustDate(2018, 1, 25), 5)))
+(articlesRouter ? EntityWrapper(articleId, GetStockPlan)).map{a=>println("Result:2" + a)}
 ```
 
 Gives result;
@@ -49,10 +48,10 @@ In some the test code I generated articleId's between 1 and 1.000.000 and achiev
 Since there are two operations in the sequence, this gives 800 'transactions' per second on an ordinary developer machine. Probably the singe mongod process was the limiting factor.
 
 ```scala  
-    def randomArticle = random.nextInt(1000000).toString
-    val articleId = randomArticle
-    articlesRouter ! EntityWrapper(articleId, AddCustomerOrder(CustomerOrder("2002", new JustDate(2018, 2, 25), 8)))
-    (articlesRouter ? EntityWrapper(articleId, GetStockPlan)).map{a=>println("Result:1" + a)}
+def randomArticle = random.nextInt(1000000).toString
+val articleId = randomArticle
+articlesRouter ! EntityWrapper(articleId, AddCustomerOrder(CustomerOrder("2002", new JustDate(2018, 2, 25), 8)))
+(articlesRouter ? EntityWrapper(articleId, GetStockPlan)).map{a=>println("Result:1" + a)}
 ```
 
 [Next: Messages](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Messages)
