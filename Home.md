@@ -3,7 +3,7 @@
 This is a series of small articles describing how to create objects that live forever in an distributed actor system using Akka Sharding and Akka Peristence.
 
 **Series Parts**;
-1. [Introduction](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki
+1. [Introduction](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki)
 2. [Akka Sharding & Persistence](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Akka-Sharding-&-Persistence)
 3. [Description of system](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Description-of-system)
 4. [Messages](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Messages)
