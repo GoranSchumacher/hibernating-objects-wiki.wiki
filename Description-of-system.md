@@ -45,7 +45,7 @@ Result2: Article: 1, List((Balance,18-01-19,85,85),
 ```
 
 In some the test code I generated articleId's between 1 and 1.000.000 and achieved 400 sequences as below per second.
-Since there are two operations in the sequence, this gives 800 'transactions' per second on an ordinary developer machine. Probably the singe mongod process was the limiting factor.
+Since there are two operations in the sequence, this gives 800 'transactions' per second on an ordinary developer machine. If I remove the `Persist`command for saving incoming messages, it increases to 2.000 transactions. Probably the singe mongod process was the limiting factor.
 
 ```scala  
 def randomArticle = random.nextInt(1000000).toString
