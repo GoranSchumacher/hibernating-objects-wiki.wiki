@@ -16,7 +16,7 @@ Actors live in a actor system. This system can be hosted on one or several serve
 ## [Akka Persistence](http://doc.akka.io/docs/akka/current/scala/persistence.html)
 Normally actors live in primary memory. A module called Akka Persistence saves all messages sent to an actor. When the actor is restarted, the messages are replayed, so that the actor get's back to it's old state.
 
-Optionally, to speed up this process, the actor can choose to make a snapshot. That is a serialised state of the full state of the actor. Now when the actor restarts, it will read it's last snapshot and then add all messages that came after that snapshot was created.
+Optionally, to speed up this process, the actor can choose to make a snapshot. That is a serialised data of the full state of the actor. Now when the actor restarts, it will read it's last snapshot and then add all messages that came after that snapshot was created.
 
 There are some many Persistence modules to Akka, among them MongoDB and Cassandra.
 
