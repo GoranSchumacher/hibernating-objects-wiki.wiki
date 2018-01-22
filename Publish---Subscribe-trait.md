@@ -1,3 +1,5 @@
+Note! This PubSub function is not used in the given example.
+
 Scala supports multiple inheritance in the form of trait.
 
 Publish/Subscribe functionality is totally encapsulated in a trait and uses a child actor to do the actual notifications.
