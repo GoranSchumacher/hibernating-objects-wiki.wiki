@@ -27,7 +27,7 @@ So we learn to deal with the limitations by;
 * Dividing the database into a write and one read instance.
 * Deploy load balancers, etc.
 
-## New Hardware means re-evaluate current way of building systems
+## New hardware means re-evaluate current way of building systems
 For a long time a computers memory have been divided into execution memory (ram) that is fast but violative, that is, when you turn off the power, the memory is gone. The other memory is external and have consisted of slow hard drives but recently those have been replaced by solid state ssd's.
 
 Now, new technology will change this. SSD's are becoming so fast so they will replace ram memory. So then we will have a computer that;
