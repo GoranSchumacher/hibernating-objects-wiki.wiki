@@ -18,7 +18,7 @@ Normally actors live in primary memory. A module called Akka Persistence saves a
 
 Optionally, to speed up this process, the actor can choose to make a snapshot. That is a serialised data of the full state of the actor. Now when the actor restarts, it will read it's last snapshot and then add all messages that came after that snapshot was created.
 
-There are some many Persistence modules to Akka, among them MongoDB and Cassandra.
+There are many Persistence modules to Akka, among them MongoDB and Cassandra.
 
 ## [Akka Sharding](http://doc.akka.io/docs/akka/current/scala/cluster-sharding.html)
 Sharding is one of the more recent modules, it's purpose is to distribute a large number of actor instances among many servers. Sharded actors consist of a router actor instance and a actor class.
