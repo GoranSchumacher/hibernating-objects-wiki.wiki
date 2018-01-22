@@ -23,3 +23,6 @@ There are some many Persistence modules to Akka, among them MongoDB and Cassandr
 ## [Akka Sharding](http://doc.akka.io/docs/akka/current/scala/cluster-sharding.html)
 Sharding is one of the more recent modules, it's purpose is to distribute a large number of actor instances among many servers. Sharded actors consist of a router actor instance and a actor class.
 Each instance of an actor has a name (id). You set up the system with a number of shards, let's say 100. These shards are distributed among the currently available servers. The name of an actor is used by the router actor too calculate which shard the actor belongs too. In this shard the actor will be instantiated.
+
+
+[Next: Messages](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Messages)
