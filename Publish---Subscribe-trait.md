@@ -33,7 +33,7 @@ trait PubSubTrait extends LeanPersistAndHibernateTrait with ActorLogging{
   }
 ```
 
-When you want to notify subscribers, you simply call `notifySubscribers` with the subscription and message.
+When you want to notify subscribers, you simply call `notifySubscribers` with the subscription type and message.
 ```scala
 notifySubscribers(IncrementSubscription, increment)
 ```
