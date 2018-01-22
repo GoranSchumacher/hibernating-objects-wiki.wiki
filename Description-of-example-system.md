@@ -22,7 +22,7 @@ articlesRouter ! EntityWrapper(articleId, AddCustomerOrder(CustomerOrder("2002",
 `!` or `tell` sends a message to an actor. 
 `?` or `ask` sends a message and then waits for an answer. If the sender is an actor, the response will be handled in the `receive` method that handles all received method calls. In our example, the sender is a main method and then the response comes in the form of a future. 
 
-Gives result;
+The above `ask` method, gives the result;
 ```scala
 Result1: Article: 1, List((Balance,18-01-19,0,0), 
 (PurchaseOrder,2018-01-20,100,100), 
