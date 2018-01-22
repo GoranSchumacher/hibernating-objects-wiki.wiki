@@ -45,6 +45,8 @@ When the actor is idle for `hibernatingTimeout`, the LeanPersistAndHibernateTrai
 
 When other actors sends messages to it through the Router actor, this actor will be awakened again.
 
+Note hiw the receive method passes the handling of messages down the multiple inheritance chain. 
+
 ### Persistence & Recovery
 The method `persist` above saves the message in the log.
 When the actor hibernates, a snapshot of the actors complete state is saved.
