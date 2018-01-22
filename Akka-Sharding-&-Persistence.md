@@ -11,7 +11,7 @@ An actor uses about 700 byte of memory over-head. That means that you should not
 
 Instead of throwing exceptions when something unexpected happens, actors have a supervision hierarchy. By default it follows the creation order. So when an actor has an exception, it is propagated to the actors supervisor, which by default is it's parent.
 
-[Akka Persistence](http://doc.akka.io/docs/akka/current/scala/persistence.html)
+## [Akka Persistence](http://doc.akka.io/docs/akka/current/scala/persistence.html)
 Normally actors live in primary memory. A module called Akka Persistence saves all messages sent to an actor. When the actor is restarted, the messages are replayed, so that the actor get's back to it's old state.
 
 Optionally, to speed up this process, the actor can choose to make a snapshot. That is a serialised state of the full state of the actor. Now when the actor restarts, it will read it's last snapshot and then add all messages that came after that snapshot was created.
