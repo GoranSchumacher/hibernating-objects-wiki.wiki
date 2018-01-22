@@ -25,4 +25,4 @@ Sharding is one of the more recent modules, it's purpose is to distribute a larg
 Each instance of an actor has a name (id). You set up the system with a number of shards, let's say 100. These shards are distributed among the currently available servers. The name of an actor is used by the router actor too calculate which shard the actor belongs too. In this shard the actor will be instantiated.
 
 
-[Next: Description of Example system](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Description-of-system)
+[Next: Description of Example system](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Description-of-example-system)
