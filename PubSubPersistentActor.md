@@ -85,4 +85,6 @@ class PubSubPersistentActor extends PersistentActor with LeanPersistAndHibernate
 I hope this short introduction, have given you some inspiration to what Akka can be used. 
 Akka is a very large framework and in this presentation we barely scrated the surface. 
 
+And by the way, there where not one single database mapping in this code. A database in normal sence is simply not needed. 
+
 Göran Schumacher, Scala & Akka developer. 
