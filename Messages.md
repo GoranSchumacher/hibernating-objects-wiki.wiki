@@ -1,4 +1,4 @@
-### Here are the messages the system can receive.
+### Here are the messages the system handles;
 
 ```scala
   case class EntityWrapper(name: String, message: Any)
