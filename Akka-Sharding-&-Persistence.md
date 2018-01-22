@@ -1,4 +1,4 @@
-### What is Akka and what are we doing the parts?
+### What is Akka and what are the parts doing?
 
 [Akka](https://akka.io/docs/)consist of a rather large set of sub modules.
 The purpose is to build reactive systems with scala or java which are the supported languages.
