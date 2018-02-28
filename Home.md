@@ -5,7 +5,7 @@ This is a series of small articles describing how to create objects that live fo
 **Series Parts**;
 1. [Introduction](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki)
 2. [Akka Sharding & Persistence](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Akka-Sharding-&-Persistence)
-3. [Description of system](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Description-of-system)
+3. [Description of system](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Description-of-example-system)
 4. [Messages](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Messages)
 5. [Actor](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/ArticleActor)
 6. [Publish Subscribe trait](https://github.com/GoranSchumacher/hibernating-objects-wiki/wiki/Publish---Subscribe-trait)
