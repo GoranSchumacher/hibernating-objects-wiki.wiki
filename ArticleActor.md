@@ -1,5 +1,5 @@
 ```scala
-class ArticlePersistentActor(myRouter: ActorRef) extends LeanPersistAndHibernateTrait with PubSubTrait with ActorLogging {
+class ArticlePersistentActor(myRouter: ActorRef) extends PersistentActor with LeanPersistAndHibernateTrait with PubSubTrait with ActorLogging {
 
   // Abstract members from PubSubTrait
   def fromRouter = myRouter
@@ -14,7 +14,8 @@ class ArticlePersistentActor(myRouter: ActorRef) extends LeanPersistAndHibernate
   // Remember to call this, iff you want to hibernate
   context.setReceiveTimeout(hibernatingTimeout)
 
-  override def receiveCommand = super.receiveCommand orElse articleReceiveCommand
+  override def receiveCommand = super[PubSubTrait].receiveCommand orElse super[LeanPersistAndHibernateTrait].receiveCommand orElse articleReceiveCommand
+
 
   // Be aware that recover operations also is performed here
   // If your method has side-effects => Make shure these are not performed during recover using;
